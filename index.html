@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10291f">
+  <meta name="description" content="ENV EE Christmas Party 2026 — mini games and a festive lucky draw.">
+  <title>ENV EE Christmas Party 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="data/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <section class="screen home-screen is-active" id="home-screen" aria-labelledby="home-title">
+      <h1 class="visually-hidden" id="home-title">ENV EE Christmas Party 2026</h1>
+      <nav class="home-actions" aria-label="Party activities">
+        <a class="action-button game-button" id="mini-games-button" href="https://replace-me.com" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">🎮</span><span>MINI GAMES</span>
+        </a>
+        <button class="action-button draw-button" id="open-draw-button" type="button">
+          <span aria-hidden="true">🎁</span><span>LUCKY DRAW</span>
+        </button>
+      </nav>
+      <p class="home-hint" aria-hidden="true">Tap to join the celebration</p>
+    </section>
+
+    <section class="screen draw-screen" id="draw-screen" aria-labelledby="draw-title" aria-hidden="true" inert>
+      <header class="draw-header">
+        <button class="back-button" id="back-button" type="button" aria-label="Back to home">←</button>
+        <h1 id="draw-title">Lucky Draw</h1>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <div class="draw-stage">
+        <div class="pointer-wrap" id="pointer-wrap" aria-label="Black-faced Spoonbill pointer">
+          <img class="spoonbill-image" id="spoonbill-image" src="assets/spoonbill-up.png" alt="Black-faced Spoonbill" draggable="false">
+          <span class="spoonbill-fallback" id="spoonbill-fallback" aria-hidden="true">🪽</span>
+        </div>
+        <div class="wheel-area" id="wheel-area">
+          <canvas class="light-ring-canvas" id="light-canvas" aria-hidden="true"></canvas>
+          <canvas class="wheel-canvas" id="wheel-canvas" role="img" aria-label="Lucky draw wheel"></canvas>
+          <div class="wheel-hub" aria-hidden="true"><span>ENV<br>EE</span></div>
+        </div>
+        <p class="draw-caption" id="draw-caption">Ready to find a winner?</p>
+      </div>
+
+      <button class="start-button" id="start-draw-button" type="button">
+        <span aria-hidden="true">✨</span> START DRAW <span aria-hidden="true">✨</span>
+      </button>
+    </section>
+  </main>
+
+  <div class="winner-backdrop" id="winner-backdrop" hidden>
+    <section class="winner-modal" id="winner-modal" role="dialog" aria-modal="true" aria-labelledby="winner-title">
+      <button class="modal-close" id="close-winner-button" type="button" aria-label="Close winner announcement">×</button>
+      <p class="winner-eyebrow" id="winner-title">🎉 WINNER 🎉</p>
+      <h2 class="winner-name" id="winner-name"></h2>
+      <div class="prize-display" id="prize-display" hidden>
+        <img class="prize-image" id="prize-image" alt="Prize">
+        <p class="prize-name" id="prize-name"></p>
+      </div>
+      <button class="again-button" id="draw-again-button" type="button">DRAW AGAIN</button>
+    </section>
+  </div>
+
+  <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="sr-only" id="announcement" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>
